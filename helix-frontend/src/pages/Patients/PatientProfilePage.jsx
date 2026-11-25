@@ -46,7 +46,7 @@ import {
 } from 'react-icons/ri'
 import { toast } from 'sonner'
 import patientService from '../../services/patientService'
-import { calculateAge } from '../../lib/utils'
+import { calculateAge, getAvatarInitial, useAvatarSource } from '../../lib/utils'
 import PhotoSelector from '../../components/PhotoSelector'
 import DatePicker from '../../components/DatePicker'
 import PatientVisitsSection from '../../components/visits/PatientVisitsSection'
@@ -62,6 +62,12 @@ export default function PatientProfilePage() {
   const patient = useSelector(selectSelectedPatient)
   const status = useSelector(selectPatientStatus)
   const role = useSelector(selectUserRole)
+  const {
+    avatarSrc: patientAvatarSrc,
+    hasValidImage: hasValidPatientImage,
+    handleImageError: handlePatientImageError,
+  } = useAvatarSource(patient?.photo_url)
+  const patientInitial = getAvatarInitial(patient, '', 'P')
 
   const [confirmOpen, setConfirmOpen] = useState(false)
 
@@ -451,14 +457,15 @@ export default function PatientProfilePage() {
           <div className="flex flex-col sm:flex-row sm:items-center gap-4 min-w-0">
             {/* Biometric Profile Image */}
             <div className="onco-prof-avatar mx-auto sm:mx-0">
-              {patient.photo_url ? (
+              {hasValidPatientImage ? (
                 <img
-                  src={patient.photo_url}
-                  alt={patient.full_name}
+                  src={patientAvatarSrc}
+                  alt={patientInitial}
+                  onError={handlePatientImageError}
                   className="w-full h-full object-cover"
                 />
               ) : (
-                patient.full_name.charAt(0)
+                patientInitial
               )}
             </div>
 

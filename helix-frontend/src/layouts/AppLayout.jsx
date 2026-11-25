@@ -22,6 +22,7 @@ import { selectSidebarOpen, setSidebarOpen } from '../redux/slices/uiSlice'
 import { selectUser, logoutThunk, getMeThunk } from '../redux/slices/authSlice'
 import { Sheet, SheetContent } from '../components/ui/sheet'
 import { toast } from 'sonner'
+import { getAvatarInitial, useAvatarSource } from '../lib/utils'
 import './AppLayout.css'
 
 // ── Navigation items — role-aware filtering happens in the component ─────────
@@ -144,6 +145,8 @@ function SidebarContent({
   const [avatarPopoverOpen, setAvatarPopoverOpen] = useState(false)
   const popoverRef = useRef(null)
   const navigate = useNavigate()
+  const { avatarSrc, hasValidImage, handleImageError } = useAvatarSource(user?.photo_url)
+  const avatarInitial = getAvatarInitial(user)
 
   useEffect(() => {
     function handleClickOutside(e) {
@@ -231,10 +234,15 @@ function SidebarContent({
               title={user?.full_name || 'User Profile'}
               aria-label="User profile options"
             >
-              {user?.photo_url ? (
-                <img src={user.photo_url} alt="Profile" className="w-full h-full object-cover" />
+              {hasValidImage ? (
+                <img
+                  src={avatarSrc}
+                  alt={avatarInitial}
+                  onError={handleImageError}
+                  className="w-full h-full object-cover"
+                />
               ) : (
-                user?.full_name?.charAt(0) || 'U'
+                avatarInitial
               )}
             </button>
 
@@ -282,10 +290,15 @@ function SidebarContent({
           <div className="onco-sidebar-user-card">
             <div className="relative shrink-0">
               <div className="onco-avatar-ring">
-                {user?.photo_url ? (
-                  <img src={user.photo_url} alt="Profile" className="w-full h-full object-cover" />
+                {hasValidImage ? (
+                  <img
+                    src={avatarSrc}
+                    alt={avatarInitial}
+                    onError={handleImageError}
+                    className="w-full h-full object-cover"
+                  />
                 ) : (
-                  user?.full_name?.charAt(0) || 'U'
+                  avatarInitial
                 )}
               </div>
               <span
@@ -326,6 +339,8 @@ export default function AppLayout() {
   const location = useLocation()
   const sidebarOpen = useSelector(selectSidebarOpen)
   const user = useSelector(selectUser)
+  const { avatarSrc, hasValidImage, handleImageError } = useAvatarSource(user?.photo_url)
+  const avatarInitial = getAvatarInitial(user)
 
   const [mobileOpen, setMobileOpen] = useState(false)
   const [isDesktop, setIsDesktop] = useState(() =>
@@ -558,14 +573,15 @@ export default function AppLayout() {
                 >
                   <div className="relative">
                     <div className="onco-avatar-ring">
-                      {user?.photo_url ? (
+                      {hasValidImage ? (
                         <img
-                          src={user.photo_url}
-                          alt="Profile"
+                          src={avatarSrc}
+                          alt={avatarInitial}
+                          onError={handleImageError}
                           className="w-full h-full object-cover"
                         />
                       ) : (
-                        user?.full_name?.charAt(0) || 'U'
+                        avatarInitial
                       )}
                     </div>
                     <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-surface-card" />
@@ -593,14 +609,15 @@ export default function AppLayout() {
                     <div className="onco-dropdown-hero">
                       <div className="flex items-center gap-2.5">
                         <div className="onco-avatar-ring !w-10 !h-10 !text-sm">
-                          {user?.photo_url ? (
+                          {hasValidImage ? (
                             <img
-                              src={user.photo_url}
-                              alt="Profile"
+                              src={avatarSrc}
+                              alt={avatarInitial}
+                              onError={handleImageError}
                               className="w-full h-full object-cover"
                             />
                           ) : (
-                            user?.full_name?.charAt(0) || 'U'
+                            avatarInitial
                           )}
                         </div>
                         <div className="min-w-0">

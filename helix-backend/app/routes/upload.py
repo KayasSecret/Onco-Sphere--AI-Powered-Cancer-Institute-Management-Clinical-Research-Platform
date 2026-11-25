@@ -1,7 +1,7 @@
 import os
 import uuid
 import logging
-from fastapi import APIRouter, Depends, UploadFile, File, HTTPException, status
+from fastapi import APIRouter, Depends, UploadFile, File, HTTPException, Request, status
 from sqlalchemy.orm import Session
 import cloudinary
 import cloudinary.uploader
@@ -37,6 +37,29 @@ if (
         logger.warning("Cloudinary config failed: %s", e)
 
 
+def _build_static_upload_url(request: Request, unique_filename: str) -> str:
+    """
+    Build an absolute URL for `/static/uploads/<filename>` that respects reverse-proxy
+    headers (`X-Forwarded-Proto`, `X-Forwarded-Host`) on Render so production responses
+    always use `https://` and never emit `localhost` or plain `http://` URLs.
+    """
+    forwarded_proto = (
+        request.headers.get("x-forwarded-proto", "").split(",")[0].strip().lower()
+    )
+    forwarded_host = (
+        request.headers.get("x-forwarded-host", "").split(",")[0].strip()
+        or request.headers.get("host", "").strip()
+    )
+    scheme = forwarded_proto or request.url.scheme or "http"
+    host = forwarded_host or request.url.netloc or "localhost:8000"
+
+    is_local = host.startswith("localhost") or host.startswith("127.0.0.1")
+    if not is_local and scheme == "http":
+        scheme = "https"
+
+    return f"{scheme}://{host}/static/uploads/{unique_filename}"
+
+
 @router.get("/status")
 def get_upload_status(
     current_user = Depends(require_roles([UserRole.SUPER_ADMIN])),
@@ -53,6 +76,7 @@ def get_upload_status(
 
 @router.post("/image")
 async def upload_image(
+    request: Request,
     file: UploadFile = File(...),
     current_user = Depends(get_current_user),
 ):
@@ -94,8 +118,7 @@ async def upload_image(
             content = await file.read()
             buffer.write(content)
 
-        # Return a relative static URL (proxied through backend port 8000)
-        local_url = f"http://localhost:8000/static/uploads/{unique_filename}"
+        local_url = _build_static_upload_url(request, unique_filename)
         return {"url": local_url}
     except Exception as e:
         raise HTTPException(

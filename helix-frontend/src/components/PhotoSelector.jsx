@@ -12,8 +12,10 @@ import { Button } from './ui/button'
 import { toast } from 'sonner'
 import patientService from '../services/patientService'
 import useCamera from '../hooks/useCamera'
+import { useAvatarSource } from '../lib/utils'
 
 export default function PhotoSelector({ value, onChange, onUploadingChange, customTrigger, hidePreview }) {
+  const { avatarSrc, hasValidImage, handleImageError } = useAvatarSource(value)
   const [isOpen, setIsOpen] = useState(false)
   const [mode, setMode] = useState('select') // 'select' | 'camera' | 'crop'
   const [imageSrc, setImageSrc] = useState(null)
@@ -204,8 +206,13 @@ export default function PhotoSelector({ value, onChange, onUploadingChange, cust
       ) : (
         <div className="flex items-center gap-4">
           <div className="w-16 h-16 rounded-lg bg-surface-base border border-surface-border overflow-hidden flex items-center justify-center text-xs text-ink-disabled font-medium relative group">
-            {value ? (
-              <img src={value} alt="Profile" className="w-full h-full object-cover" />
+            {hasValidImage ? (
+              <img
+                src={avatarSrc}
+                alt="Profile"
+                onError={handleImageError}
+                className="w-full h-full object-cover"
+              />
             ) : (
               'No Photo'
             )}

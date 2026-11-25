@@ -53,7 +53,7 @@ import {
 import authService from '../../services/authService'
 import PhotoSelector from '../../components/PhotoSelector'
 import { passwordRegex } from '../../lib/validation'
-import { formatBytes } from '../../lib/utils'
+import { formatBytes, getAvatarInitial, useAvatarSource } from '../../lib/utils'
 import ICSRLogo from '../../assets/ICSR-LOGO.png'
 import './SettingsPage.css'
 
@@ -132,6 +132,8 @@ export default function SettingsPage() {
   const role = useSelector(selectUserRole)
   const sidebarOpen = useSelector(selectSidebarOpen)
   const isSuperAdmin = role === 'SUPER_ADMIN'
+  const { avatarSrc, hasValidImage, handleImageError } = useAvatarSource(user?.photo_url)
+  const avatarInitial = getAvatarInitial(user)
 
   // Active Section Tab
   const [activeTab, setActiveTab] = useState('account')
@@ -552,10 +554,15 @@ export default function SettingsPage() {
           {/* Operator Mini Summary Card (Desktop sidebar only — avoids duplicating Account Overview hero on mobile) */}
           <div className="!hidden lg:!flex onco-dock-operator-card">
             <div className="onco-dock-avatar">
-              {user?.photo_url ? (
-                <img src={user.photo_url} alt="Profile" className="w-full h-full object-cover" />
+              {hasValidImage ? (
+                <img
+                  src={avatarSrc}
+                  alt={avatarInitial}
+                  onError={handleImageError}
+                  className="w-full h-full object-cover"
+                />
               ) : (
-                user?.full_name?.charAt(0) || 'U'
+                avatarInitial
               )}
             </div>
             <div className="min-w-0 flex-1">
@@ -653,14 +660,15 @@ export default function SettingsPage() {
                           title="Click to capture or upload profile picture"
                           className="onco-avatar-trigger"
                         >
-                          {user?.photo_url ? (
+                          {hasValidImage ? (
                             <img
-                              src={user.photo_url}
-                              alt="Profile"
+                              src={avatarSrc}
+                              alt={avatarInitial}
+                              onError={handleImageError}
                               className="w-full h-full object-cover"
                             />
                           ) : (
-                            user?.full_name?.charAt(0) || 'U'
+                            avatarInitial
                           )}
                           <div className="onco-avatar-overlay">
                             <RiCameraLine size={20} />
