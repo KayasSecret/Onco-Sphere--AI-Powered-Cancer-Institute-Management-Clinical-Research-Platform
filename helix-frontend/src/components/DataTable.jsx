@@ -41,6 +41,7 @@ export default function DataTable({
   searchPlaceholder = 'Search...',
   onSearchChange,
   emptyMessage = 'No records found.',
+  onRowClick,
 }) {
   const [searchValue, setSearchValue] = useState('')
 
@@ -138,7 +139,10 @@ export default function DataTable({
                 items.map((row, rowIdx) => (
                   <TableRow
                     key={row.id || rowIdx}
-                    className="onco-table-row group transition-colors duration-150"
+                    onClick={onRowClick ? () => onRowClick(row) : undefined}
+                    className={`onco-table-row group transition-colors duration-150${
+                      onRowClick ? ' cursor-pointer' : ''
+                    }`}
                   >
                     {columns.map((col, colIdx) => {
                       let val = ''
@@ -151,6 +155,9 @@ export default function DataTable({
                       return (
                         <TableCell
                           key={colIdx}
+                          onClick={
+                            col.stopRowClick ? (e) => e.stopPropagation() : undefined
+                          }
                           className={`py-4 px-4 text-sm text-ink-primary align-middle${
                             col.cellClassName ? ` ${col.cellClassName}` : ''
                           }`}

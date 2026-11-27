@@ -72,8 +72,7 @@ export default function PatientListPage() {
       accessor: 'patient_code',
       cell: (row) => (
         <span
-          onClick={() => navigate(`/patients/${row.id}`)}
-          className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-brand-blue dark:text-sky-300 bg-brand-blue/8 dark:bg-sky-500/15 border border-brand-blue/20 dark:border-sky-400/25 px-2.5 py-1 rounded-md cursor-pointer hover:bg-brand-blue/15 transition-colors whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-brand-blue dark:text-sky-300 bg-brand-blue/8 dark:bg-sky-500/15 border border-brand-blue/20 dark:border-sky-400/25 px-2.5 py-1 rounded-md group-hover:bg-brand-blue/15 dark:group-hover:bg-sky-500/25 transition-colors whitespace-nowrap"
           title="Open Patient Profile"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-brand-blue dark:bg-sky-400 shrink-0" />
@@ -96,11 +95,11 @@ export default function PatientListPage() {
 
         return (
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500/15 to-sky-500/15 border border-indigo-500/25 flex items-center justify-center text-[11px] font-bold text-brand-navy dark:text-sky-300 shrink-0">
+            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500/15 to-sky-500/15 border border-indigo-500/25 group-hover:border-brand-blue/45 dark:group-hover:border-sky-400/45 flex items-center justify-center text-[11px] font-bold text-brand-navy dark:text-sky-300 shrink-0 transition-colors">
               {initials}
             </div>
             <div className="min-w-0">
-              <p className="font-bold text-ink-primary text-sm truncate leading-snug">
+              <p className="font-bold text-ink-primary group-hover:text-brand-blue dark:group-hover:text-sky-400 text-sm truncate leading-snug transition-colors">
                 {row.full_name}
               </p>
               <p className="text-[11px] text-ink-secondary font-medium mt-0.5">
@@ -159,12 +158,20 @@ export default function PatientListPage() {
     },
     {
       header: 'Actions',
+      stopRowClick: true,
+      cellClassName: 'cursor-default',
       cell: (row) => (
-        <div className="flex items-center gap-1.5">
+        <div
+          className="flex items-center gap-1.5"
+          onClick={(e) => e.stopPropagation()}
+        >
           <button
             type="button"
             className="onco-action-btn onco-action-view"
-            onClick={() => navigate(`/patients/${row.id}`)}
+            onClick={(e) => {
+              e.stopPropagation()
+              navigate(`/patients/${row.id}`)
+            }}
             title="View Chart"
             aria-label={`View chart for ${row.full_name}`}
           >
@@ -175,7 +182,10 @@ export default function PatientListPage() {
             <button
               type="button"
               className="onco-action-btn onco-action-edit"
-              onClick={() => navigate(`/patients/${row.id}/edit`)}
+              onClick={(e) => {
+                e.stopPropagation()
+                navigate(`/patients/${row.id}/edit`)
+              }}
               title="Edit Chart"
               aria-label={`Edit chart for ${row.full_name}`}
             >
@@ -187,7 +197,8 @@ export default function PatientListPage() {
             <button
               type="button"
               className="onco-action-btn onco-action-delete"
-              onClick={() => {
+              onClick={(e) => {
+                e.stopPropagation()
                 setDeleteId(row.id)
                 setConfirmOpen(true)
               }}
@@ -308,6 +319,7 @@ export default function PatientListPage() {
             limit={limit}
             onPageChange={setPage}
             onSearchChange={setSearch}
+            onRowClick={(row) => navigate(`/patients/${row.id}`)}
             searchPlaceholder="Search patients by name or code..."
             emptyMessage="No patients found matching the criteria."
           />
