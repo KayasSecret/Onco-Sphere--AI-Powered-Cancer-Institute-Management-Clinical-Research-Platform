@@ -12,13 +12,12 @@ import { RiEyeLine, RiEyeOffLine, RiLockLine, RiMailLine, RiErrorWarningLine, Ri
 import { emailRegex } from '../../lib/validation'
 
 const schema = yup.object({
- email: yup
+  email: yup
     .string()
     .trim()
     .required('Email is required')
     .matches(emailRegex, 'Enter a valid email address'),
   password: yup.string().min(6, 'Minimum 6 characters').required('Password is required'),
-  rememberMe: yup.boolean().default(false),
 })
 
 // Shared dark-theme styles for form fields — kept in one place so every
@@ -52,7 +51,7 @@ export default function LoginPage() {
 
   const onSubmit = async (data) => {
     const result = await dispatch(
-      loginThunk({ email: data.email, password: data.password, rememberMe: data.rememberMe })
+      loginThunk({ email: data.email, password: data.password })
     )
     if (loginThunk.fulfilled.match(result)) {
       navigate(from, { replace: true })
@@ -163,19 +162,6 @@ export default function LoginPage() {
           {errors.password && (
             <p className="text-red-400 text-xs mt-1">{errors.password.message}</p>
           )}
-        </div>
-
-        {/* Remember me */}
-        <div className="flex items-center gap-2">
-          <input
-            id="rememberMe"
-            type="checkbox"
-            className="w-4 h-4 rounded border-white/20 bg-white/5 accent-blue-500"
-            {...register('rememberMe')}
-          />
-          <Label htmlFor="rememberMe" className="text-slate-400 text-sm cursor-pointer">
-            Remember me for 7 days
-          </Label>
         </div>
 
         {/* Submit */}

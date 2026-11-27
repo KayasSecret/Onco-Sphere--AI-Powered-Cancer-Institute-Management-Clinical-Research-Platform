@@ -8,6 +8,8 @@ import {
   RiGraduationCapLine,
   RiPulseLine,
   RiArrowRightUpLine,
+  RiArrowDownSLine,
+  RiArrowUpSLine,
   RiMicroscopeLine,
   RiBarChartGroupedLine,
   RiShieldCrossLine,
@@ -253,12 +255,15 @@ function CohortDonutChart({ distribution, totalClassified }) {
   )
 }
 
+const INITIAL_CATEGORY_LIMIT = 10
+
 // ── Dashboard Page ─────────────────────────────────────────────────────────
 export default function DashboardPage() {
   const navigate = useNavigate()
   const [stats, setStats] = useState(null)
   const [loading, setLoading] = useState(true)
   const [barsReady, setBarsReady] = useState(false)
+  const [showAllCategories, setShowAllCategories] = useState(false)
 
   useEffect(() => {
     let isMounted = true
@@ -283,6 +288,10 @@ export default function DashboardPage() {
   }, [])
 
   const distribution = stats?.cancer_distribution || []
+  const visibleDistribution = showAllCategories
+    ? distribution
+    : distribution.slice(0, INITIAL_CATEGORY_LIMIT)
+  const hiddenCategoriesCount = Math.max(distribution.length - INITIAL_CATEGORY_LIMIT, 0)
   const totalClassified = distribution.reduce((acc, item) => acc + (item.count || 0), 0)
   const maxCount = distribution.length > 0 ? Math.max(...distribution.map((d) => d.count), 1) : 1
   const totalPatients = stats?.total_patients || 0
@@ -433,7 +442,7 @@ export default function DashboardPage() {
             </CardHeader>
 
             <CardContent className="pt-5 space-y-3">
-              {distribution.map((item, index) => {
+              {visibleDistribution.map((item, index) => {
                 const palette = COHORT_PALETTE[index % COHORT_PALETTE.length]
                 const barWidthPct = barsReady ? (item.count / maxCount) * 100 : 0
                 const shareOfTotal =
@@ -494,6 +503,27 @@ export default function DashboardPage() {
                   </div>
                 )
               })}
+
+              {distribution.length > INITIAL_CATEGORY_LIMIT && (
+                <div className="pt-2 flex justify-center">
+                  <button
+                    type="button"
+                    onClick={() => setShowAllCategories((prev) => !prev)}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-brand-blue dark:text-sky-300 bg-brand-blue/10 dark:bg-sky-500/15 hover:bg-brand-blue/15 dark:hover:bg-sky-500/25 border border-brand-blue/20 dark:border-sky-400/25 transition-all cursor-pointer"
+                  >
+                    <span>
+                      {showAllCategories
+                        ? 'View Less'
+                        : `View More (${hiddenCategoriesCount} more)`}
+                    </span>
+                    {showAllCategories ? (
+                      <RiArrowUpSLine size={16} />
+                    ) : (
+                      <RiArrowDownSLine size={16} />
+                    )}
+                  </button>
+                </div>
+              )}
             </CardContent>
           </Card>
 

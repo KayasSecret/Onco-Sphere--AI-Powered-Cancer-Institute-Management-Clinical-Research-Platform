@@ -1360,7 +1360,7 @@ export default function LandingPage() {
           outline: none;
         }
 
-        /* Ambient spheres — clamp width on mobile to avoid overflow */
+        /* Ambient spheres & compact mobile footer layout (<640px only) */
         @media (max-width: 639px) {
           .lp-ambient-top {
             width: min(860px, 140vw) !important;
@@ -1369,6 +1369,95 @@ export default function LandingPage() {
           .lp-ambient-bottom {
             width: min(580px, 100vw) !important;
             height: min(580px, 100vw) !important;
+          }
+
+          .lp-footer {
+            padding: 1.4rem 1rem 1.15rem;
+          }
+          .lp-footer-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.1rem 0.85rem;
+          }
+          .lp-footer-brand-col {
+            grid-column: span 2 / span 2;
+            padding-bottom: 0.95rem;
+            margin-bottom: 0.1rem;
+            border-bottom: 1px solid rgba(56, 189, 248, 0.11);
+          }
+          .lp-footer-brand-col > div:first-child {
+            margin-bottom: 0.5rem;
+            gap: 0.6rem;
+          }
+          .lp-footer-brand-col > p:first-of-type {
+            margin-bottom: 0.3rem;
+            font-size: 0.74rem;
+            line-height: 1.35;
+          }
+          .lp-footer-brand-col > p:last-of-type {
+            margin-bottom: 0.7rem;
+            font-size: 0.72rem;
+            line-height: 1.45;
+          }
+          .lp-footer-brand-col > div:last-child {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            flex-wrap: nowrap;
+          }
+          .lp-footer-contact-pill {
+            min-width: 0;
+            flex: 0 1 auto;
+            padding: 0.34rem 0.58rem;
+            font-size: 0.71rem;
+            gap: 0.35rem;
+          }
+          .lp-footer-contact-pill span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+          }
+          .lp-footer-icon-btn {
+            width: 30px;
+            height: 30px;
+            flex-shrink: 0;
+          }
+          .lp-footer-col-title {
+            font-size: 0.65rem;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.48rem;
+            gap: 0.35rem;
+            line-height: 1.25;
+          }
+          .lp-footer-col-title::before {
+            height: 10px;
+            flex-shrink: 0;
+          }
+          .lp-footer-list {
+            gap: 0.34rem;
+          }
+          .lp-footer-link {
+            font-size: 0.76rem;
+            line-height: 1.32;
+          }
+          .lp-footer-bottom {
+            margin-top: 1.15rem;
+            padding-top: 0.85rem;
+            gap: 0.65rem;
+          }
+          .lp-footer-bottom > div {
+            gap: 0.25rem;
+          }
+          .lp-footer-bottom > div span:first-child {
+            font-size: 0.72rem;
+          }
+          .lp-footer-bottom > div span:last-child {
+            font-size: 0.65rem;
+            line-height: 1.4;
+          }
+          .lp-back-to-top {
+            padding: 0.34rem 0.72rem;
+            font-size: 0.68rem;
           }
         }
       `}</style>
