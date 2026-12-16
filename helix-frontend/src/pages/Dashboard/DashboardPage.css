@@ -302,6 +302,30 @@
   animation: oncoBarShimmer 3.5s infinite linear;
 }
 
+/* ── Independent Scroll Architecture (Tablet & Desktop >= 768px) ─────── */
+@media (min-width: 768px) {
+  .onco-dash-root {
+    height: 100%;
+    min-height: 0;
+    padding-bottom: 0;
+    overflow: hidden;
+  }
+
+  .onco-header-banner {
+    flex-shrink: 0;
+  }
+
+  .onco-dash-scroll {
+    flex: 1 1 0%;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    padding-right: 0.25rem;
+    padding-bottom: 1rem;
+  }
+}
+
 /* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   .onco-anim-1,

@@ -199,22 +199,22 @@ function StatCard({ title, value, subtitle, icon: Icon, color, loading }) {
 
 // ── Multi-Segment Clinical Donut Ring SVG ──────────────────────────────────
 function CohortDonutChart({ distribution, totalClassified }) {
-  const radius = 54
+  const radius = 48
   const circumference = 2 * Math.PI * radius
   const topSlices = distribution.slice(0, 6)
   let cumulativePercent = 0
 
   return (
-    <div className="relative flex items-center justify-center my-2">
-      <svg width="148" height="148" viewBox="0 0 148 148" className="-rotate-90">
+    <div className="relative flex items-center justify-center shrink-0">
+      <svg width="132" height="132" viewBox="0 0 132 132" className="-rotate-90">
         {/* Background track ring */}
         <circle
-          cx="74"
-          cy="74"
+          cx="66"
+          cy="66"
           r={radius}
           fill="transparent"
           stroke="currentColor"
-          strokeWidth="12"
+          strokeWidth="11"
           className="text-surface-hover dark:text-slate-800"
         />
         {topSlices.map((item, idx) => {
@@ -227,12 +227,12 @@ function CohortDonutChart({ distribution, totalClassified }) {
           return (
             <circle
               key={item.cancer_type}
-              cx="74"
-              cy="74"
+              cx="66"
+              cy="66"
               r={radius}
               fill="transparent"
               stroke={palette.hex}
-              strokeWidth="12"
+              strokeWidth="11"
               strokeDasharray={strokeDasharray}
               strokeDashoffset={strokeDashoffset}
               strokeLinecap="round"
@@ -244,7 +244,7 @@ function CohortDonutChart({ distribution, totalClassified }) {
 
       {/* Center Readout */}
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
-        <span className="text-2xl font-extrabold text-ink-primary tabular-nums leading-none">
+        <span className="text-xl font-extrabold text-ink-primary tabular-nums leading-none">
           {totalClassified}
         </span>
         <span className="text-[10px] font-semibold uppercase tracking-widest text-ink-secondary mt-1">
@@ -299,8 +299,8 @@ export default function DashboardPage() {
   const activeRatio = totalPatients > 0 ? Math.min(Math.round((activeTreatments / totalPatients) * 100), 100) : 0
 
   return (
-    <div className="onco-dash-root space-y-6 pb-4">
-      {/* ── Clinical Intelligence Header Banner ──────────────────────────── */}
+    <div className="onco-dash-root flex flex-col gap-5 pb-4">
+      {/* ── Clinical Intelligence Header Banner (Stationary on Tablet/Desktop) ── */}
       <div className="onco-header-banner onco-anim-1">
         <div className="onco-header-glow" />
 
@@ -364,8 +364,10 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* ── Five KPI Statistic Cards ─────────────────────────────────────── */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 onco-anim-2">
+      {/* ── Independently Scrollable Dashboard Content ─────────────────────── */}
+      <div className="onco-dash-scroll space-y-6">
+        {/* ── Five KPI Statistic Cards ─────────────────────────────────────── */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 onco-anim-2">
         <StatCard
           title="Total Patients"
           value={stats?.total_patients}
@@ -408,11 +410,104 @@ export default function DashboardPage() {
         />
       </div>
 
-      {/* ── Cancer Type Distribution & Clinical Cohort Visualization ─────── */}
+      {/* ── Cohort Distribution Ratio (Full-Width Compact Horizontal Analytics) ── */}
       {!loading && distribution.length > 0 && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 onco-anim-3">
-          {/* Primary Bar Visualization Panel */}
-          <Card className="onco-glass-panel lg:col-span-8 border-0">
+        <div className="space-y-6 onco-anim-3">
+          <Card className="onco-glass-panel border-0">
+            <CardHeader className="py-3.5 px-5 border-b border-surface-border/70">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-7 h-7 rounded-lg bg-indigo-500/10 dark:bg-indigo-500/20 flex items-center justify-center text-indigo-600 dark:text-indigo-400 shrink-0">
+                    <RiMicroscopeLine size={16} />
+                  </div>
+                  <div>
+                    <CardTitle className="text-xs sm:text-sm font-bold text-ink-primary uppercase tracking-wider">
+                      Cohort Distribution Ratio
+                    </CardTitle>
+                    <p className="text-[11px] text-ink-secondary">
+                      Proportional breakdown across oncology patient categories
+                    </p>
+                  </div>
+                </div>
+
+                {/* Compact Protocol Coverage Summary Pill */}
+                <div className="flex items-center gap-2.5 self-start sm:self-center px-3 py-1.5 rounded-lg bg-surface-base/90 border border-surface-border">
+                  <RiShieldCrossLine size={14} className="text-emerald-500 shrink-0" />
+                  <span className="text-[11px] font-semibold text-ink-secondary">
+                    Active Protocol Coverage:
+                  </span>
+                  <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                    {activeRatio}%
+                  </span>
+                  <span className="hidden md:inline text-[11px] font-mono text-ink-secondary">
+                    ({activeTreatments}/{totalPatients})
+                  </span>
+                </div>
+              </div>
+            </CardHeader>
+
+            <CardContent className="py-4 px-5">
+              <div className="flex flex-col md:flex-row items-center gap-5 md:gap-7">
+                {/* LEFT: Compact Donut Chart + Center Total Cases */}
+                <div className="flex flex-col items-center shrink-0">
+                  <CohortDonutChart distribution={distribution} totalClassified={totalClassified} />
+                </div>
+
+                {/* CENTER & RIGHT: Multi-Column Category Legend + Compact Coverage Bar */}
+                <div className="flex-1 w-full min-w-0 space-y-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-5 gap-y-2">
+                    {distribution.slice(0, 6).map((item, idx) => {
+                      const palette = COHORT_PALETTE[idx % COHORT_PALETTE.length]
+                      const pct =
+                        totalClassified > 0 ? ((item.count / totalClassified) * 100).toFixed(1) : '0.0'
+                      const displayName =
+                        item.cancer_type === '-' ? '- (Unspecified)' : item.cancer_type
+
+                      return (
+                        <div
+                          key={item.cancer_type}
+                          onClick={() =>
+                            navigate(`/patients?cancer_type_site=${encodeURIComponent(item.cancer_type)}`)
+                          }
+                          title={`${displayName} — ${item.count} ${item.count === 1 ? 'patient' : 'patients'} (${pct}%)`}
+                          className="flex items-center justify-between gap-2 text-xs py-1.5 px-2.5 rounded-lg bg-surface-base/60 dark:bg-slate-900/40 border border-surface-border/60 hover:border-brand-blue/35 hover:bg-surface-hover/80 cursor-pointer transition-colors min-w-0"
+                        >
+                          <div className="flex items-center gap-2 min-w-0">
+                            <span className={`w-2 h-2 rounded-full ${palette.dot} shrink-0`} />
+                            <span className="font-semibold text-ink-primary truncate">
+                              {displayName}
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-1.5 shrink-0 font-mono">
+                            <span className="text-ink-secondary text-[11px]">{pct}%</span>
+                            <span className="font-bold text-ink-primary min-w-[1.5rem] text-right">
+                              {item.count}
+                            </span>
+                          </div>
+                        </div>
+                      )
+                    })}
+                  </div>
+
+                  {/* Slim Active Protocol Coverage Progress Bar */}
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 pt-2.5 border-t border-surface-border/60">
+                    <div className="w-full sm:w-auto sm:flex-1 h-1.5 rounded-full bg-surface-hover overflow-hidden shrink-0">
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-700"
+                        style={{ width: `${barsReady ? activeRatio : 0}%` }}
+                      />
+                    </div>
+                    <p className="text-[11px] text-ink-secondary shrink-0">
+                      {activeTreatments} of {totalPatients} registered patients under active oncology protocol
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* ── Patient Volume by Cancer Type (Full Width Below Cohort Distribution) ── */}
+          <Card className="onco-glass-panel border-0">
             <CardHeader className="pb-4 border-b border-surface-border/70">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="space-y-1">
@@ -526,86 +621,9 @@ export default function DashboardPage() {
               )}
             </CardContent>
           </Card>
-
-          {/* Companion Panel: Cohort Composition & Protocol Intelligence */}
-          <div className="lg:col-span-4 flex flex-col gap-6">
-            <Card className="onco-glass-panel border-0 flex-1 flex flex-col justify-between">
-              <CardHeader className="pb-3 border-b border-surface-border/70">
-                <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 rounded-lg bg-indigo-500/10 dark:bg-indigo-500/20 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
-                    <RiMicroscopeLine size={16} />
-                  </div>
-                  <div>
-                    <CardTitle className="text-xs font-bold text-ink-primary uppercase tracking-wider">
-                      Cohort Distribution Ratio
-                    </CardTitle>
-                    <p className="text-[11px] text-ink-secondary mt-0.5">
-                      Proportional breakdown across top sites
-                    </p>
-                  </div>
-                </div>
-              </CardHeader>
-
-              <CardContent className="pt-4 flex-1 flex flex-col justify-between space-y-4">
-                <CohortDonutChart distribution={distribution} totalClassified={totalClassified} />
-
-                {/* Top Sites Compact Legend */}
-                <div className="space-y-2 pt-2 border-t border-surface-border/60">
-                  {distribution.slice(0, 5).map((item, idx) => {
-                    const palette = COHORT_PALETTE[idx % COHORT_PALETTE.length]
-                    const pct =
-                      totalClassified > 0 ? ((item.count / totalClassified) * 100).toFixed(1) : '0.0'
-                    return (
-                      <div
-                        key={item.cancer_type}
-                        onClick={() =>
-                          navigate(`/patients?cancer_type_site=${encodeURIComponent(item.cancer_type)}`)
-                        }
-                        className="flex items-center justify-between text-xs py-1 px-2 rounded-md hover:bg-surface-hover/70 cursor-pointer transition-colors"
-                      >
-                        <div className="flex items-center gap-2 min-w-0">
-                          <span className={`w-2 h-2 rounded-full ${palette.dot} shrink-0`} />
-                          <span className="font-semibold text-ink-primary truncate">
-                            {item.cancer_type === '-' ? '- (Unspecified)' : item.cancer_type}
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-2 shrink-0 font-mono">
-                          <span className="text-ink-secondary text-[11px]">{pct}%</span>
-                          <span className="font-bold text-ink-primary w-6 text-right">
-                            {item.count}
-                          </span>
-                        </div>
-                      </div>
-                    )
-                  })}
-                </div>
-
-                {/* Active Protocol Coverage Meter */}
-                <div className="p-3.5 rounded-xl bg-surface-base/90 border border-surface-border space-y-2">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="inline-flex items-center gap-1.5 font-semibold text-ink-primary">
-                      <RiShieldCrossLine size={14} className="text-emerald-500" />
-                      Active Protocol Coverage
-                    </span>
-                    <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">
-                      {activeRatio}%
-                    </span>
-                  </div>
-                  <div className="w-full h-2 rounded-full bg-surface-hover overflow-hidden">
-                    <div
-                      className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-700"
-                      style={{ width: `${barsReady ? activeRatio : 0}%` }}
-                    />
-                  </div>
-                  <p className="text-[11px] text-ink-secondary leading-snug">
-                    {activeTreatments} of {totalPatients} registered patients currently under active oncology protocol management.
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
         </div>
       )}
+      </div>
     </div>
   )
 }

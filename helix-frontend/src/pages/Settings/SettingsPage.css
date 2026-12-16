@@ -649,6 +649,44 @@ html.reduce-motion *::after {
    RESPONSIVE BREAKPOINTS (Placed AFTER base rules for clean cascade order)
    ============================================================================ */
 
+/* Desktop & Laptop (>= 961px): Independent 3-region scroll architecture */
+@media (min-width: 961px) {
+  .onco-settings-page {
+    height: 100%;
+    min-height: 0;
+    padding-bottom: 0;
+    overflow: hidden;
+  }
+
+  .onco-settings-hero {
+    flex-shrink: 0;
+  }
+
+  .onco-settings-shell {
+    flex: 1 1 0%;
+    min-height: 0;
+    align-items: stretch;
+    overflow: hidden;
+  }
+
+  .onco-settings-dock {
+    position: static;
+    top: auto;
+    align-self: start;
+    max-height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .onco-settings-content {
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+  }
+}
+
 /* Tablet & Below (<= 960px): Single-column layout, non-sticky dock */
 @media (max-width: 960px) {
   .onco-settings-shell {

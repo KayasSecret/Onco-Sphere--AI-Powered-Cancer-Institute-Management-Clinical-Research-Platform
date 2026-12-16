@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect, useMemo, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { useForm } from 'react-hook-form'
@@ -137,6 +137,11 @@ export default function SettingsPage() {
 
   // Active Section Tab
   const [activeTab, setActiveTab] = useState('account')
+  const contentScrollRef = useRef(null)
+
+  useEffect(() => {
+    contentScrollRef.current?.scrollTo({ top: 0, behavior: 'auto' })
+  }, [activeTab])
 
   // Profile Edit & Confirmation State
   const [isEditingProfile, setIsEditingProfile] = useState(false)
@@ -616,7 +621,7 @@ export default function SettingsPage() {
         </aside>
 
         {/* Right Content Workspace */}
-        <div className="onco-settings-content">
+        <div ref={contentScrollRef} className="onco-settings-content">
           {/* ================================================================
               SECTION 1: ACCOUNT OVERVIEW
               ================================================================ */}
