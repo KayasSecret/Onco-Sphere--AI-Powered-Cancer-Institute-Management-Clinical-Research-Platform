@@ -9,6 +9,7 @@
   display: flex;
   flex-direction: column;
   height: 100%;
+  flex-shrink: 0;
   background: linear-gradient(180deg, #ffffff 0%, #f7faff 65%, #f1f6fe 100%);
   border-right: 1px solid rgba(61, 107, 197, 0.14);
   box-shadow: 4px 0 24px -12px rgba(15, 23, 42, 0.08);
@@ -84,10 +85,23 @@
 /* ── 3. Navigation Track & Gliding Active Highlight ──────────────────────── */
 .onco-nav-container {
   position: relative;
-  flex: 1;
+  flex: 1 1 0%;
+  min-height: 0;
+  min-width: 0;
   padding: 12px 10px;
-  overflow-y: auto;
-  overflow-x: visible;
+  overflow: visible;
+}
+
+@media (max-height: 540px) {
+  .onco-nav-container {
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+  }
+
+  .onco-nav-container::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 .onco-nav-section-label {
@@ -146,6 +160,8 @@
 .onco-nav-link {
   position: relative;
   z-index: 1;
+  width: 100%;
+  min-width: 0;
   height: 46px;
   display: flex;
   align-items: center;
@@ -166,6 +182,7 @@
 .onco-nav-link.is-collapsed {
   justify-content: center;
   padding: 0;
+  gap: 0;
 }
 
 .onco-nav-link:not(.is-active):hover {
@@ -185,7 +202,7 @@
   font-weight: 700;
 }
 
-/* Icon Container inside Nav Item */
+/* Icon Container inside Nav Item — locked position (no sideways shift) */
 .onco-nav-icon-box {
   width: 32px;
   height: 32px;
@@ -197,7 +214,6 @@
   color: var(--ink-secondary);
   background: transparent;
   transition:
-    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
     background-color 200ms ease,
     color 180ms ease;
 }
@@ -205,11 +221,6 @@
 .onco-nav-link:not(.is-active):hover .onco-nav-icon-box {
   color: var(--color-blue);
   background: rgba(61, 107, 197, 0.1);
-  transform: translateX(2px) scale(1.05);
-}
-
-.onco-nav-link.is-collapsed:not(.is-active):hover .onco-nav-icon-box {
-  transform: scale(1.08);
 }
 
 .onco-nav-link.is-active .onco-nav-icon-box {
@@ -219,14 +230,12 @@
 }
 
 .onco-nav-label {
+  flex: 1;
+  min-width: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  transition: opacity 160ms ease, transform 200ms ease;
-}
-
-.onco-nav-link:not(.is-active):hover .onco-nav-label {
-  transform: translateX(2px);
+  transition: opacity 160ms ease;
 }
 
 /* Collapsed Floating Tooltip */
@@ -272,6 +281,8 @@
   border-radius: 13px;
   background: var(--surface-base);
   border: 1px solid var(--surface-border);
+  min-width: 0;
+  overflow: hidden;
   transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
