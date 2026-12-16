@@ -48,6 +48,13 @@ class Settings(BaseSettings):
     EMAIL_MAX_RETRIES: int = 3
     EMAIL_RETRY_BASE_DELAY: float = 1.0  # seconds, doubles each attempt
 
+    # ── Onco Assistant (AI Patient Record Intelligence) ───────────────────────
+    OPENAI_API_KEY: str = ""
+    OPENAI_MODEL: str = "gpt-6-luna"
+    ONCO_ASSISTANT_LLM_ENABLED: bool = False
+    ONCO_ASSISTANT_TIMEOUT_SECONDS: float = 12.0
+    ONCO_ASSISTANT_RATE_LIMIT_PER_MIN: int = 30
+
     model_config = ConfigDict(
         env_file=str(ENV_PATH) if ENV_PATH.exists() else ".env",
         env_file_encoding="utf-8",

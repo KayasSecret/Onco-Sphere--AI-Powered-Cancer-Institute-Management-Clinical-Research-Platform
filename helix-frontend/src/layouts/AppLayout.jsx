@@ -16,6 +16,7 @@ import {
   RiArrowDownSLine,
   RiUserLine,
   RiShieldCheckLine,
+  RiRobot2Line,
 } from 'react-icons/ri'
 import ICSRLogo from '../assets/ICSR-LOGO.png'
 import { selectSidebarOpen, setSidebarOpen } from '../redux/slices/uiSlice'
@@ -53,6 +54,13 @@ const NAV_ITEMS = [
     icon: RiUserSettingsLine,
     to: '/admin-management',
     matchPrefixes: ['/admin-management'],
+    roles: ['SUPER_ADMIN', 'ADMIN'],
+  },
+  {
+    label: 'Onco Assistant',
+    icon: RiRobot2Line,
+    to: '/onco-assistant',
+    matchPrefixes: ['/onco-assistant'],
     roles: ['SUPER_ADMIN', 'ADMIN'],
   },
   {

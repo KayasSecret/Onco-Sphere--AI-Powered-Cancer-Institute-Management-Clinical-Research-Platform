@@ -31,6 +31,7 @@ from app.routes.users import router as users_router
 from app.routes.report_generator import router as report_generator_router
 from app.routes.researcher import router as researcher_router
 from app.routes.visits import router as visits_router
+from app.routes.assistant import router as assistant_router
 
 
 @asynccontextmanager
@@ -262,6 +263,7 @@ app.include_router(users_router,             prefix=API_PREFIX)
 app.include_router(report_generator_router,  prefix=API_PREFIX)
 app.include_router(researcher_router,        prefix=API_PREFIX)
 app.include_router(visits_router,            prefix=API_PREFIX)
+app.include_router(assistant_router,         prefix=API_PREFIX)
 
 # Create and mount static directory for local file uploads fallback
 static_path = os.path.join(os.path.dirname(__file__), "static")

@@ -23,6 +23,7 @@ import ReportHistoryPage from '../pages/Reports/ReportHistoryPage'
 import ReportCreatorPage from '../pages/Reports/ReportCreatorPage'
 import ReportSettingsPage from '../pages/Reports/ReportSettingsPage'
 import ReportPrintPage from '../pages/Reports/ReportPrintPage'
+import OncoAssistantPage from '../pages/Assistant/OncoAssistantPage'
 
 // Visits module (direct visit detail view)
 import VisitDetailPage from '../pages/Visits/VisitDetailPage'
@@ -143,6 +144,16 @@ export default function AppRouter() {
             element={
               <RequireAuth roles={['ADMIN', 'SUPER_ADMIN']}>
                 <ReportSettingsPage />
+              </RequireAuth>
+            }
+          />
+
+          {/* Onco Assistant — AI Patient Record Intelligence */}
+          <Route
+            path="/onco-assistant"
+            element={
+              <RequireAuth roles={['SUPER_ADMIN', 'ADMIN']}>
+                <OncoAssistantPage />
               </RequireAuth>
             }
           />

@@ -63,3 +63,54 @@ def require_roles(allowed_roles: List[UserRole]):
         return current_user
 
     return role_checker
+
+
+# Explicit role-to-permission matrix (deny by default)
+ROLE_PERMISSIONS = {
+    UserRole.SUPER_ADMIN: {"patient:read", "patient:write", "assistant:use"},
+    UserRole.ADMIN: {"patient:read", "patient:write", "assistant:use"},
+    UserRole.STUDENT: set(),  # Students/interns do not automatically obtain patient-record or assistant access
+}
+
+
+def require_permission(permission: str):
+    """
+    Dependency factory — enforces explicit permission + approved/active account status.
+    """
+    def permission_checker(current_user: User = Depends(get_current_user)) -> User:
+        if getattr(current_user, "is_approved", "APPROVED") != "APPROVED":
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Account approval is required to access clinical records.",
+            )
+        perms = ROLE_PERMISSIONS.get(current_user.role, set())
+        if permission not in perms:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Access denied. You do not have permission to access patient records via Onco Assistant.",
+            )
+        return current_user
+
+    return permission_checker
+
+
+def require_permissions(permissions: List[str]):
+    """
+    Dependency factory — enforces ALL specified permissions + approved/active account status.
+    """
+    def permissions_checker(current_user: User = Depends(get_current_user)) -> User:
+        if getattr(current_user, "is_approved", "APPROVED") != "APPROVED":
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Account approval is required to access clinical records.",
+            )
+        perms = ROLE_PERMISSIONS.get(current_user.role, set())
+        missing = [p for p in permissions if p not in perms]
+        if missing:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Access denied. You do not have permission to access patient records via Onco Assistant.",
+            )
+        return current_user
+
+    return permissions_checker
