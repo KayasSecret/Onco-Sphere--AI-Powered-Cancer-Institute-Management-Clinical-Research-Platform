@@ -180,7 +180,8 @@
   gap: 0.65rem;
 }
 
-.lp-nav-signin {
+.lp-nav-signin,
+.lp-nav-signup {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -189,38 +190,44 @@
   border-radius: 9px;
   font-size: 0.84rem;
   font-weight: 600;
-  color: var(--lp-white);
-  background: rgba(15, 35, 65, 0.55);
-  border: 1px solid rgba(166, 232, 255, 0.18);
-  transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
-}
-
-.lp-nav-signin:hover {
-  background: rgba(255, 255, 255, 0.72);
-  border-color: rgba(53, 214, 242, 0.45);
-  transform: translateY(-1px);
+  color: #FFFFFF;
+  background: linear-gradient(110deg, #1d64f2 0%, #3987ff 50%, #35d6f2 100%);
+  border: 1px solid rgba(53, 214, 242, 0.3);
+  text-decoration: none;
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
 }
 
 .lp-nav-signup {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   gap: 0.4rem;
-  height: 38px;
-  padding: 0 1.2rem;
-  border-radius: 9px;
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: #030817;
-  background: linear-gradient(110deg, #35d6f2 0%, #6ce3ff 100%);
-  box-shadow: 0 4px 18px rgba(53, 214, 242, 0.28);
-  transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
+  background: rgba(15, 35, 65, 0.72);
 }
 
+.lp-nav-signin:hover,
+.lp-nav-signin:focus,
+.lp-nav-signin:active,
+.lp-nav-signup:hover,
+.lp-nav-signup:focus,
+.lp-nav-signup:active {
+  color: #FFFFFF;
+  border-color: rgba(53, 214, 242, 0.7);
+  box-shadow: 0 4px 18px rgba(53, 214, 242, 0.2);
+}
+
+.lp-nav-signin:hover,
+.lp-nav-signin:focus,
+.lp-nav-signin:active {
+  background: linear-gradient(110deg, #1d64f2 0%, #3987ff 50%, #35d6f2 100%);
+}
+
+.lp-nav-signup:hover,
+.lp-nav-signup:focus,
+.lp-nav-signup:active {
+  background: rgba(24, 52, 95, 0.9);
+}
+
+.lp-nav-signin:hover,
 .lp-nav-signup:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 26px rgba(53, 214, 242, 0.44);
-  filter: brightness(1.05);
 }
 
 /* ── Hero Section & Atmospheric Layers ─────────────────────────────────────── */
@@ -416,6 +423,15 @@
   background: rgba(24, 52, 95, 0.8);
   border-color: rgba(53, 214, 242, 0.5);
   transform: translateY(-2px);
+}
+
+.lp-cta-primary:hover,
+.lp-cta-primary:focus,
+.lp-cta-primary:active,
+.lp-cta-secondary:hover,
+.lp-cta-secondary:focus,
+.lp-cta-secondary:active {
+  color: #FFFFFF;
 }
 
 .lp-cta-primary:focus-visible,

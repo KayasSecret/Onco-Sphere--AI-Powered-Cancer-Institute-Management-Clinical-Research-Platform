@@ -1,5 +1,5 @@
 import { Outlet } from 'react-router-dom'
-import ICSRLogo from '../assets/ICSR-LOGO.png'
+import OncoSphereBrand from '../components/OncoSphereBrand'
 
 /**
  * AuthLayout — centered card layout for Login, Signup, ForgotPassword, Reset pages.
@@ -18,10 +18,7 @@ export default function AuthLayout() {
         <div className="absolute bottom-0 -right-20 w-[350px] h-[350px] bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute inset-0 opacity-[0.06] pointer-events-none [background-image:linear-gradient(white_1px,transparent_1px),linear-gradient(90deg,white_1px,transparent_1px)] [background-size:40px_40px]" />
 
-        {/* Logo */}
-        <div className="flex items-center gap-3 relative z-10">
-          <img src={ICSRLogo} alt="Onco Sphere Logo" className="h-12 w-auto object-contain bg-transparent" />
-        </div>
+        <OncoSphereBrand className="relative z-10" />
 
         {/* Tagline */}
         <div className="relative z-10">
@@ -61,8 +58,8 @@ export default function AuthLayout() {
 
         <div className="w-full max-w-md relative z-10">
           {/* Mobile logo */}
-          <div className="lg:hidden flex items-center gap-2 mb-6 sm:mb-8 justify-center">
-            <img src={ICSRLogo} alt="Onco Sphere Logo" className="h-10 w-auto object-contain bg-transparent" />
+          <div className="lg:hidden flex justify-center mb-6 sm:mb-8">
+            <OncoSphereBrand />
           </div>
 
           {/* Auth form content injected here */}

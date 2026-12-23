@@ -36,7 +36,7 @@ import {
   RiArrowRightLine, RiSaveLine, RiTimeLine, RiEditLine,
   RiMailLine, RiShieldCheckLine, RiErrorWarningLine,
 } from 'react-icons/ri'
-import ICSRLogo from '../../assets/ICSR-LOGO.png'
+import OncoSphereBrand from '../../components/OncoSphereBrand'
 import { registerThunk, selectAuthStatus, selectAuthError, clearError } from '../../redux/slices/authSlice'
 import researcherService from '../../services/researcherService'
 import DOBPicker from '../../components/ui/dob-picker'
@@ -1315,9 +1315,8 @@ export default function ResearcherApplicationPage() {
       {/* Header */}
       <header className="sticky top-0 z-30 border-b border-white/10 bg-slate-950/80 backdrop-blur-xl">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <img src={ICSRLogo} alt="Onco Sphere Logo" className="h-9 w-auto object-contain bg-transparent" />
-            <span className="hidden sm:block text-slate-600 text-xs ml-2">Researcher Application</span>
+          <div className="flex items-center">
+            <OncoSphereBrand />
           </div>
 
           {/* Save draft button + last saved */}
